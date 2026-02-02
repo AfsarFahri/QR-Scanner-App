@@ -10,7 +10,7 @@ import 'features/tickets/tickets_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final prefs = await SharedPreferences.getInstance();
+  await SharedPreferences.getInstance();
   runApp(const MainApp());
 }
 
