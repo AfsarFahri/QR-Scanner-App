@@ -40,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
     if (success) {
       Navigator.of(
         context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => const HomePage()));
+      ).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const HomePage()), (route) => false);
     } else {
       ScaffoldMessenger.of(
         context,
