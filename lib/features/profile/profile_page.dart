@@ -8,6 +8,16 @@ import '../auth/login_page.dart';
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
+  String capitalizeEachWord(String text) {
+    return text
+        .split(' ')
+        .map(
+          (word) =>
+              word.isEmpty ? word : word[0].toUpperCase() + word.substring(1),
+        )
+        .join(' ');
+  }
+
   @override
   Widget build(BuildContext context) {
     final authService = context.watch<AuthService>();
@@ -60,11 +70,12 @@ class ProfilePage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      authService.name ?? 'User',
+                      capitalizeEachWord(authService.name ?? 'User'),
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
+                        
                       ),
                     ),
                     const SizedBox(height: 8),

@@ -84,7 +84,11 @@ class _RegisterPageState extends State<RegisterPage> {
                         : const Color(0xFF1E293B),
                     filled: true,
                     ),
-                validator: (v) => v!.isEmpty ? 'Please enter email' : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? 'Please enter email'
+                    : !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(v)
+                    ? 'Enter a valid email'
+                    : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -97,7 +101,11 @@ class _RegisterPageState extends State<RegisterPage> {
                     filled: true,
                     ),
                 obscureText: true,
-                validator: (v) => v!.isEmpty ? 'Please enter password' : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? 'Please enter password'
+                    : v.length < 8
+                    ? 'Password must be at least 8 characters'
+                    : null,
               ),
               const SizedBox(height: 24),
               _isLoading
