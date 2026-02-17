@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/theme_provider.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/custom_alert_dialog.dart';
 import '../auth/auth_service.dart';
 import '../auth/login_page.dart';
@@ -33,15 +34,8 @@ class ProfilePage extends StatelessWidget {
             pinned: true,
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      theme.colorScheme.primary,
-                      theme.colorScheme.tertiary,
-                    ],
-                  ),
+                decoration: const BoxDecoration(
+                  gradient: AppTheme.primaryGradient,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -75,7 +69,6 @@ class ProfilePage extends StatelessWidget {
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -156,20 +149,23 @@ class ProfilePage extends StatelessWidget {
                           color: Colors.grey.withOpacity(0.2),
                         ),
                         ListTile(
-                          title: const Text(
+                          title: Text(
                             'Logout',
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
-                              color: Colors.red,
+                              color: theme.colorScheme.error,
                             ),
                           ),
                           leading: Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.1),
+                              color: theme.colorScheme.error.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(Icons.logout, color: Colors.red),
+                            child: Icon(
+                              Icons.logout,
+                              color: theme.colorScheme.error,
+                            ),
                           ),
                           onTap: () {
                             showDialog(

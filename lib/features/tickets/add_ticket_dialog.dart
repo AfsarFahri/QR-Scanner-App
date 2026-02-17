@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'tickets_provider.dart';
+import '../../core/theme/app_theme.dart';
 
 class AddTicketDialog extends StatefulWidget {
   const AddTicketDialog({super.key});
@@ -42,28 +43,67 @@ class _AddTicketDialogState extends State<AddTicketDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Add New Ticket'),
-      content: TextField(
-        controller: _controller,
-        decoration: InputDecoration(
-          labelText: 'Ticket Name',
-          hintText: 'e.g. Movie',
-          fillColor: Theme.of(context).brightness == Brightness.light
-              ? const Color.fromARGB(255, 224, 223, 228)
-              : const Color.fromARGB(255, 34, 34, 40),
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Add New Ticket',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: const BoxDecoration(
+                    gradient: AppTheme.primaryGradient,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.add, color: Colors.white, size: 20),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _controller,
+              decoration: InputDecoration(
+                labelText: 'Ticket Name',
+                hintText: 'e.g. Movie',
+              ),
+              autofocus: true,
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Cancel'),
+                ),
+                const SizedBox(width: 8),
+                _isLoading
+                    ? const SizedBox(
+                        width: 48,
+                        height: 36,
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    : ElevatedButton(
+                        onPressed: _addTicket,
+                        child: const Text('Add'),
+                      ),
+              ],
+            ),
+          ],
         ),
-        autofocus: true,
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
-        ),
-        _isLoading
-            ? const CircularProgressIndicator()
-            : ElevatedButton(onPressed: _addTicket, child: const Text('Add')),
-      ],
     );
   }
 }

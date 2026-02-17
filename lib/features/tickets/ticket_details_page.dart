@@ -7,6 +7,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:saver_gallery/saver_gallery.dart';
 
 import '../../core/models/ticket.dart';
+import '../../core/theme/app_theme.dart';
 
 class TicketDetailsPage extends StatefulWidget {
   final Ticket ticket;
@@ -21,8 +22,7 @@ class _TicketDetailsPageState extends State<TicketDetailsPage> {
 
   Future<void> _saveQrCode() async {
     try {
-      if (Platform.isAndroid) {
-      }
+      if (Platform.isAndroid) {}
 
       RenderRepaintBoundary boundary =
           _globalKey.currentContext!.findRenderObject()
@@ -41,17 +41,17 @@ class _TicketDetailsPageState extends State<TicketDetailsPage> {
           skipIfExists: false,
         );
         if (result.isSuccess) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('QR Code saved to Gallery')),
-        );
-      } else {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Failed to save QR Code')),
-        );
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('QR Code saved to Gallery')),
+          );
+        } else {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Failed to save QR Code')),
+          );
+        }
       }
-    }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -63,40 +63,90 @@ class _TicketDetailsPageState extends State<TicketDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ticket Details')),
+      appBar: AppBar(
+        title: const Text('Ticket Details'),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(gradient: AppTheme.primaryGradient),
+        ),
+      ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              widget.ticket.name,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              widget.ticket.id,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 32),
-            RepaintBoundary(
-              key: _globalKey,
-              child: Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(16),
-                child: QrImageView(
-                  data: widget.ticket.id,
-                  version: QrVersions.auto,
-                  size: 200.0,
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                elevation: 8,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 18,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.ticket.name,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            widget.ticket.id,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 20),
+                      RepaintBoundary(
+                        key: _globalKey,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: QrImageView(
+                            data: widget.ticket.id,
+                            version: QrVersions.auto,
+                            size: 160.0,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 32),
-            ElevatedButton.icon(
-              onPressed: _saveQrCode,
-              icon: const Icon(Icons.download),
-              label: const Text('Save QR Code'),
-            ),
-          ],
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: _saveQrCode,
+                    icon: const Icon(Icons.download),
+                    label: const Text('Save QR Code'),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(160, 48),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close),
+                    label: const Text('Close'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(120, 48),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'auth_service.dart';
 import 'login_page.dart';
 import '../../features/tickets/home_page.dart';
+import '../../core/theme/app_theme.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -70,9 +71,7 @@ class _SplashPageState extends State<SplashPage>
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
-          color: Color(0xFF38BDF8),
-        ),
+        decoration: const BoxDecoration(gradient: AppTheme.primaryGradient),
         child: Center(
           child: FadeTransition(
             opacity: _fadeAnimation,
@@ -83,22 +82,21 @@ class _SplashPageState extends State<SplashPage>
                 children: [
                   Container(
                     padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.qr_code_scanner,
                       size: 72,
-                      color: Color(0xFF38BDF8),
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                   const SizedBox(height: 24),
                   Text(
                     'QR Ticket App',
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: Colors.white,
-                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1.2,
                     ),

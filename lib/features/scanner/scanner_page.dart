@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/app_theme.dart';
 import '../tickets/tickets_provider.dart';
 import '../../core/widgets/custom_alert_dialog.dart';
 
@@ -103,7 +104,16 @@ class _ScannerPageState extends State<ScannerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan Ticket'),
+        title: Text(
+          'Scan Ticket',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(gradient: AppTheme.primaryGradient),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.flash_on),
@@ -128,10 +138,50 @@ class _ScannerPageState extends State<ScannerPage> {
             decoration: ShapeDecoration(
               shape: QrScannerOverlayShape(
                 borderColor: Colors.white,
-                borderRadius: 10,
+                borderRadius: 12,
                 borderLength: 30,
-                borderWidth: 10,
+                borderWidth: 8,
                 cutOutSize: 300,
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 28,
+            left: 24,
+            right: 24,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardTheme.color?.withOpacity(0.95),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Align the QR code inside the frame',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.flash_on),
+                        onPressed: () => _controller.toggleTorch(),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.image),
+                        onPressed: _pickImage,
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),

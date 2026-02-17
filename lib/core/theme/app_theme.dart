@@ -2,24 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [Color(0xFF60A5FA), Color(0xFF7DD3FC)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
   static final TextTheme _textTheme = GoogleFonts.outfitTextTheme();
 
   static final ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF2563EB),
-      secondary: const Color(0xFF6366F1),
-      tertiary: const Color(0xFF38BDF8),
+      seedColor: const Color(0xFF60A5FA), // light-blue primary
+      secondary: const Color(0xFF7DD3FC),
+      tertiary: const Color(0xFF93C5FD),
       brightness: Brightness.light,
     ),
-    scaffoldBackgroundColor: const Color(0xFFF8FAFF),
+    scaffoldBackgroundColor: const Color(0xFFFBFDFF),
     textTheme: _textTheme,
     appBarTheme: const AppBarTheme(
       centerTitle: true,
       elevation: 0,
       backgroundColor: Colors.transparent,
       scrolledUnderElevation: 0,
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: const Color(0xFF60A5FA),
+      contentTextStyle: _textTheme.bodyMedium?.copyWith(color: Colors.white),
     ),
     cardTheme: CardThemeData(
       elevation: 4,
@@ -33,15 +42,15 @@ class AppTheme {
         borderSide: BorderSide.none,
       ),
       filled: true,
-      fillColor: const Color(0xFFF1F5FF),
-      prefixIconColor: const Color(0xFF2563EB),
+      fillColor: const Color(0xFFF5FAFF),
+      prefixIconColor: const Color(0xFF60A5FA),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 4,
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: const Color(0xFF60A5FA),
         foregroundColor: Colors.white,
-        shadowColor: const Color(0xFF2563EB).withOpacity(0.4),
+        shadowColor: const Color(0xFF60A5FA).withOpacity(0.25),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       ),
@@ -52,9 +61,9 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.dark,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF2563EB),
-      secondary: const Color(0xFF6366F1),
-      tertiary: const Color(0xFF38BDF8),
+      seedColor: const Color(0xFF60A5FA),
+      secondary: const Color(0xFF7DD3FC),
+      tertiary: const Color(0xFF93C5FD),
       brightness: Brightness.dark,
     ),
     scaffoldBackgroundColor: const Color(0xFF0F172A),
@@ -67,6 +76,10 @@ class AppTheme {
       elevation: 0,
       backgroundColor: Colors.transparent,
       scrolledUnderElevation: 0,
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: const Color(0xFF60A5FA),
+      contentTextStyle: _textTheme.bodyMedium?.copyWith(color: Colors.white),
     ),
     cardTheme: CardThemeData(
       elevation: 4,
@@ -81,14 +94,14 @@ class AppTheme {
       ),
       filled: true,
       fillColor: const Color(0xFF1E293B),
-      prefixIconColor: const Color(0xFF38BDF8),
+      prefixIconColor: const Color(0xFF93C5FD),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 4,
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: const Color(0xFF60A5FA),
         foregroundColor: Colors.white,
-        shadowColor: const Color(0xFF2563EB).withOpacity(0.4),
+        shadowColor: const Color(0xFF60A5FA).withOpacity(0.25),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       ),

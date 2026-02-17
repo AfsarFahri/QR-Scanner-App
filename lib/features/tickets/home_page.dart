@@ -8,6 +8,7 @@ import '../../features/profile/profile_page.dart';
 import 'ticket_details_page.dart';
 import 'tickets_provider.dart';
 import 'package:intl/intl.dart';
+import '../../core/theme/app_theme.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -37,9 +38,26 @@ class _HomePageState extends State<HomePage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Tickets'),
+        title: Text(
+          'My Tickets',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        centerTitle: true,
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(gradient: AppTheme.primaryGradient),
+        ),
         bottom: TabBar(
           controller: _tabController,
+          indicator: BoxDecoration(
+            color: Colors.white24,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          labelStyle: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
           tabs: const [
             Tab(text: 'All'),
             Tab(text: 'Unredeemed'),
@@ -130,72 +148,63 @@ class _TicketList extends StatelessWidget {
                       );
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(16),
                       child: Row(
                         children: [
                           Container(
-                            width: 60,
-                            height: 60,
+                            width: 8,
+                            height: 72,
                             decoration: BoxDecoration(
-                              color: theme.colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Icon(
-                              Icons.confirmation_number_outlined,
-                              color: theme.colorScheme.primary,
-                              size: 30,
+                              gradient: AppTheme.primaryGradient,
+                              borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          const SizedBox(width: 16),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   ticket.name,
-                                  style: theme.textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.bold,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 6),
                                 Row(
                                   children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: ticket.status == 'REDEEMED'
-                                            ? Colors.green.withOpacity(0.1)
-                                            : Colors.orange.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Text(
+                                    Chip(
+                                      label: Text(
                                         ticket.status.toUpperCase(),
                                         style: TextStyle(
                                           color: ticket.status == 'REDEEMED'
                                               ? Colors.green
                                               : Colors.orange,
-                                          fontSize: 10,
                                           fontWeight: FontWeight.bold,
+                                          fontSize: 12,
                                         ),
                                       ),
+                                      backgroundColor:
+                                          ticket.status == 'REDEEMED'
+                                          ? Colors.green.withOpacity(0.12)
+                                          : Colors.orange.withOpacity(0.12),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      DateFormat.yMMMd().format(
+                                        ticket.createdAt,
+                                      ),
+                                      style: theme.textTheme.bodySmall,
                                     ),
                                   ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  'Created At: ${DateFormat.yMMMd().format(ticket.createdAt)}',
-                                  style: theme.textTheme.bodySmall,
                                 ),
                               ],
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.delete_outline,
-                              color: Colors.grey,
+                              color: theme.colorScheme.error,
                             ),
                             onPressed: () {
                               showDialog(
